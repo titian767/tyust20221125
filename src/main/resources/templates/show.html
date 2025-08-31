@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>显示所有类别</title>
+    <link href="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="https://cdn.staticfile.org/jquery/2.1.1/jquery.min.js"></script>
+
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h3>实物类别列表</h3>
+    <table class="table table-bordered text-center">
+        <tr class="bg-primary">
+            <td>编号</td>
+            <td>类别名称</td>
+            <td>备注</td>
+            <td>操作</td>
+        </tr>
+        <tr th:each="product:${plist}">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.producttype}"></td>
+            <td th:text="${product.remark}"></td>
+            <td>
+                <a th:href="@{/deletePtype(id=${product.id})}" class="btn btn-danger btn-xs">删除</a>
+                <a th:href="@{/findByid(id=${product.id})}" class="btn btn-warning btn-xs">修改</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.tyust.tyust20221125.mappers.PtypeMapper">
+    <insert id="addType" parameterType="cn.edu.tyust.tyust20221125.entity.Ptype">
+        INSERT INTO ptype(producttype,remark) VALUES(#{producttype},#{remark})
+    </insert>
+    <select id="selectAllProduct" resultType="cn.edu.tyust.tyust20221125.entity.Ptype">
+        SELECT*FROM ptype
+    </select>
+    <select id="findByid" resultType="cn.edu.tyust.tyust20221125.entity.Ptype">
+        SELECT*FROM ptype WHERE id=#{id}
+    </select>
+    <delete id="deletePtype">
+        DELETE FROM ptype WHERE id=#{id}
+    </delete>
+    <update id="modify">
+        UPDATE ptype SET producttype=#{producttype},remark=#{remark}
+        WHERE id=#{id}
+    </update>
+</mapper>
